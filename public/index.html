@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时车辆追踪仪表盘</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚗 实时车辆追踪仪表盘</h1>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-indicator"></span>
+                <span id="statusText">连接中...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-controls">
+                    <button id="playbackBtn" class="btn btn-secondary">
+                        <span class="icon">▶</span> 历史回放
+                    </button>
+                    <div class="vehicle-selector">
+                        <label for="vehicleSelect">选择车辆:</label>
+                        <select id="vehicleSelect">
+                            <option value="all">所有车辆</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="map" class="map"></div>
+                <div class="map-info">
+                    <span id="vehicleCount">车辆: 2</span> |
+                    <span id="updateTime">更新时间: --:--:--</span>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Alerts Panel -->
+                <div class="panel">
+                    <h2>⚠️ 警报</h2>
+                    <div id="alertsList" class="alerts-list"></div>
+                </div>
+
+                <!-- Vehicle List -->
+                <div class="panel">
+                    <h2>📍 车辆列表</h2>
+                    <div id="vehicleList" class="vehicle-list"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="analytics-section">
+            <div class="panel">
+                <h2>📊 数据分析</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="speedChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="distanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playback Modal -->
+        <div id="playbackModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>历史回放</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="playback-controls">
+                        <button id="playPauseBtn" class="btn btn-primary">播放</button>
+                        <button id="stopBtn" class="btn btn-secondary">停止</button>
+                        <div class="timeline-container">
+                            <input type="range" id="timeline" min="0" max="100" value="0" class="timeline">
+                        </div>
+                        <div class="speed-control">
+                            <label>速度:</label>
+                            <select id="playbackSpeed">
+                                <option value="1">1x</option>
+                                <option value="2">2x</option>
+                                <option value="5">5x</option>
+                                <option value="10">10x</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="playback-info">
+                        <p>回放时间: <span id="playbackTime">--:--:--</span></p>
+                        <p>进度: <span id="playbackProgress">0%</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
